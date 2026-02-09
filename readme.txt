@@ -1,50 +1,125 @@
-planning.txt
-1. voting application
+🗳️ Voting Application – Backend
 
-2. WHAT ???
+This is a secure backend voting application built using Node.js, Express, MongoDB, and JWT authentication.
+The system allows users to register, authenticate, vote for candidates, and view live voting results while enforcing strict voting rules and role-based access control.
 
-3. A functionality where user can give vote to the given set of candidates
+🚀 Key Features
 
-Models?
+User sign up & login using Aadhaar card number and password
 
-Routes?
+JWT-based authentication for protected routes
 
-voting app functionality
+Role-based access:
 
-1. user sign in / sign up
-2. see the list of candidate
-3. vote one of the candidate, after voting, user can't vote again
-4. there is a route which shows the list of candidates and their live vote counts
-   sorted by their vote count
-5. user data must contain their one unique government id proof named:
-   aadhar card number
-6. there should be one admin who can only maintain the table of candidates
-   and he can't able to vote at all
-7. user can change their password
-8. user can login only with aadhar card number and password
+Admin: can add, update, and delete candidates
 
+Voter: can vote only once
 
-----------------------------------------------------------------------------------------
-Routes
+Only one admin allowed in the system
 
-User Authentication:
- /signup: POST - Create a new user account.
- /login: POST - Log in to an existing account.
-         [ aadhar card number + password ]
+Users can vote only once
 
-Voting:
- /candidates: GET - Get the list of candidates.
- /vote/:candidateId: POST - Vote for a specific candidate.
+Admin cannot vote
 
-Vote Counts:
- /vote/counts: GET - Get the list of candidates sorted by their vote counts.
+Live vote count for all candidates
 
-User Profile:
- /profile: GET - Get the user's profile information.
- /profile/password: PUT - Change the user's password.
+Vote results are sorted by vote count
 
-Admin Candidate Management:
- /candidates: POST - Create a new candidate.
- /candidates/:candidateId: PUT - Update an existing candidate.
- /candidates/:candidateId: DELETE - Delete a candidate from the list.
+Secure password hashing using bcrypt
 
+Users can update their password
+
+🧱 Tech Stack
+
+Node.js
+
+Express.js
+
+MongoDB & Mongoose
+
+JWT (JSON Web Tokens)
+
+bcrypt
+
+dotenv
+
+Postman (for API testing)
+
+📁 Data Models
+User
+
+Name
+
+Age
+
+Address
+
+Aadhaar Card Number (unique)
+
+Password (hashed)
+
+Role (admin / voter)
+
+Voting status
+
+Candidate
+
+Name
+
+Party
+
+Age
+
+Votes
+
+Vote count
+
+🔗 API Routes
+User Authentication
+
+POST /user/signup – Register a new user
+
+POST /user/login – Login using Aadhaar number & password
+
+User Profile
+
+GET /user/profile – Get logged-in user profile
+
+PUT /user/profile/password – Change password
+
+Candidate Management (Admin only)
+
+POST /candidate – Add a new candidate
+
+PUT /candidate/:candidateId – Update candidate details
+
+DELETE /candidate/:candidateId – Delete a candidate
+
+Voting
+
+POST /candidate/vote/:candidateId – Vote for a candidate
+
+Results
+
+GET /candidate – Get list of candidates
+
+GET /candidate/vote/count – Get live vote counts (sorted)
+
+🔐 Security & Rules Enforced
+
+Passwords are hashed before storage
+
+JWT token required for protected routes
+
+One user → one vote only
+
+Admin users cannot vote
+
+Only one admin allowed in the system
+
+Unauthorized access is blocked
+
+🎯 Purpose
+
+This project demonstrates real-world backend concepts such as authentication, authorization, database modeling, API design, and secure voting logic.
+It is suitable for academic projects, backend practice, and portfolio showcase.
